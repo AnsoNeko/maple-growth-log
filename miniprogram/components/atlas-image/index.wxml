@@ -1,0 +1,2 @@
+<image wx:if="{{src && !failed}}" class="graphic" mode="{{mode}}" src="{{src}}" data-src="{{src}}" binderror="missing" lazy-load aria-hidden="true" />
+<view wx:else class="art-fallback" aria-hidden="true">{{label}}</view>

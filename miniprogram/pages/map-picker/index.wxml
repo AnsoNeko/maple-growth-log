@@ -1,0 +1,18 @@
+<view class="shell stack">
+  <view class="field-control">
+    <input placeholder="地图名、区域或 ID" aria-label="搜索地图名、区域或游戏 ID" value="{{query}}" bindinput="onQuery" bindconfirm="submit" confirm-type="search" maxlength="60" />
+  </view>
+  <view wx:if="{{maps.length}}" class="list">
+    <button wx:for="{{maps}}" wx:key="id" class="list-row" data-id="{{item.id}}" bindtap="choose" hover-class="pressed">
+      <view class="glyph glyph-map"><atlas-image src="{{item.displayImage}}" label="图" /></view>
+      <view class="grow">
+        <view class="list-name">{{item.name}}</view>
+        <view class="secondary">{{item.hint ? item.hint + ' · ' : ''}}ID {{item.id}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </button>
+  </view>
+  <view wx:if="{{busy}}" class="source-note" aria-live="polite">正在查询 DVG 地图…</view>
+  <view wx:elif="{{!maps.length}}" class="empty">暂未找到地图。试试完整名称或游戏 ID。</view>
+  <view wx:if="{{failed}}" class="row between source-note"><text class="grow">在线地图查询暂不可用。</text><button class="text-button" bindtap="submit" hover-class="pressed">重试</button></view>
+</view>

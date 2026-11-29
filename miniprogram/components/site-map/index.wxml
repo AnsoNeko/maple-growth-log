@@ -1,0 +1,17 @@
+<view wx:if="{{place}}" class="map">
+  <view class="map-head">
+    <text class="map-caption">{{imageState === 'ready' ? '原站地图' : point ? '坐标示意图' : '地图预览'}}{{imageState === 'loading' ? ' · 底图加载中' : ''}}</text>
+    <view class="zoom">
+      <button class="zoom-button" data-delta="-1" bindtap="resize" disabled="{{zoom <= 1}}" aria-label="缩小地图">−</button>
+      <button class="zoom-button" data-delta="1" bindtap="resize" disabled="{{zoom >= 4}}" aria-label="放大地图">＋</button>
+    </view>
+  </view>
+  <scroll-view class="map-viewport" scroll-x="{{true}}" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{true}}" aria-label="{{place.name}}地图">
+    <view class="map-canvas" style="width:{{zoom * 100}}%;padding-top:{{fit}}%;">
+      <image wx:if="{{displayImage && imageState !== 'fallback'}}" class="base-image" mode="scaleToFill" src="{{displayImage}}" data-image="{{displayImage}}" bindload="onLoad" binderror="onError" aria-label="{{place.name}}底图" />
+      <view wx:if="{{point}}" class="marker" style="left:{{point.left}}%;top:{{point.top}}%;" aria-label="{{markerLabel}}，X {{place.x}}，Y {{place.y}}"></view>
+    </view>
+  </scroll-view>
+  <view wx:if="{{point}}" class="coordinate">{{markerLabel}} · X {{place.x}} / Y {{place.y}}</view>
+  <view wx:elif="{{imageState === 'fallback'}}" class="coordinate">暂无可用底图</view>
+</view>

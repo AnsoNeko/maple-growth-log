@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "资料详情",
+  "usingComponents": { "site-map": "/components/site-map/index", "atlas-image": "/components/atlas-image/index" }
+}

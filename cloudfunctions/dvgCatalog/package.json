@@ -1,0 +1,8 @@
+{
+  "name": "dvg-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": { "node": ">=18.17" },
+  "dependencies": { "cheerio": "1.0.0" }
+}

@@ -1,0 +1,151 @@
+<view class="shell stack">
+  <view class="growth-head">
+    <view class="row between profile-head">
+      <view wx:if="{{hasProfile}}" class="role-figure"><atlas-image src="{{roleImage}}" label="{{careerName}}" /></view>
+      <view class="grow">
+        <view class="heading">{{hasProfile ? 'Lv. ' + profile.level : '我的成长路线'}}</view>
+        <view wx:if="{{hasProfile}}" class="profile-role">{{careerName}}{{showStage ? ' · ' + stages[profile.stage] : ''}}</view>
+        <view wx:else class="secondary">按职业和等级查看玩家实测练级效率</view>
+      </view>
+      <button wx:if="{{!editing}}" class="profile-button" bindtap="editProfile" hover-class="pressed">{{hasProfile ? '调整' : '选择角色'}}</button>
+    </view>
+    <view wx:if="{{result}}" class="experience">
+      <view class="experience-label">{{result.reached ? '目标等级已达成' : '下一目标 Lv. ' + goalLevel}}</view>
+      <view class="experience-number" wx:if="{{!result.reached}}">{{result.exp}} <text>经验</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{editing}}" class="panel editor">
+    <view class="section-title">选择角色</view>
+    <view class="fields">
+      <view class="field">
+        <label class="field-label">职业方向</label>
+        <picker mode="selector" range="{{careers}}" value="{{careerIndex < 0 ? 0 : careerIndex}}" bindchange="selectCareer">
+          <view class="field-control" aria-label="选择职业方向">{{careerIndex >= 0 ? careers[careerIndex] : '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <label class="field-label" for="level">当前等级</label>
+        <view class="field-control"><input id="level" aria-label="当前等级" type="number" maxlength="3" placeholder="1–200" value="{{draft.level}}" data-field="level" bindinput="field" /></view>
+      </view>
+    </view>
+    <view wx:if="{{draft.family}}" class="field">
+      <label class="field-label">职业分支（可选）</label>
+      <picker mode="selector" range="{{branchNames}}" value="{{branchIndex}}" bindchange="selectBranch">
+        <view class="field-control" aria-label="选择职业分支">{{branchNames[branchIndex]}}</view>
+      </picker>
+    </view>
+    <button class="text-button editor-advanced" bindtap="toggleAdvanced" hover-class="pressed">{{advanced ? '收起估算设置' : '调整估算设置'}}</button>
+    <view wx:if="{{advanced}}" class="editor advanced-settings">
+      <view class="fields">
+        <view class="field">
+          <label class="field-label" for="exp">本级经验</label>
+          <view class="field-control"><input id="exp" aria-label="本级经验" type="number" maxlength="10" placeholder="默认从本级起点算" value="{{draft.exp}}" data-field="exp" bindinput="field" /></view>
+        </view>
+        <view class="field">
+          <label class="field-label" for="target">目标等级</label>
+          <view class="field-control"><input id="target" aria-label="目标等级" type="number" maxlength="3" placeholder="自动选择" value="{{draft.target}}" data-field="target" bindinput="field" /></view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">当前地图</view>
+        <view class="row">
+          <button class="outline grow" bindtap="chooseMap" hover-class="pressed">{{draft.map ? draft.map.name : '选择地图'}}</button>
+          <button wx:if="{{draft.map}}" class="text-button" bindtap="clearMap" hover-class="pressed">清除</button>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{formError}}" class="error" aria-live="polite">{{formError}}</view>
+    <view class="row">
+      <button class="outline grow" bindtap="cancel" hover-class="pressed">取消</button>
+      <button class="primary grow" bindtap="saveProfile" hover-class="pressed">查看推荐</button>
+    </view>
+  </view>
+
+  <view wx:if="{{hasProfile && !editing}}" class="train-section">
+    <view class="section-bar">
+      <view class="grow"><view class="section-title">练级地图</view><view class="small">{{trainingNote}}</view></view>
+      <text wx:if="{{loadingRanks}}" class="small">更新中</text>
+    </view>
+    <view wx:if="{{recommended.length}}" class="training-list">
+      <view wx:for="{{recommended}}" wx:key="id" class="panel training-card">
+        <button class="training-info grow" data-kind="map" data-id="{{item.id}}" bindtap="openRecord" hover-class="pressed">
+          <view class="training-thumb"><atlas-image src="{{item.image}}" label="图" /></view>
+          <view class="grow">
+            <view class="list-name">{{item.name}}</view>
+            <view class="small">{{item.level}} · {{item.scope}} · {{item.users}} 人</view>
+          </view>
+          <view class="rate"><view>{{item.rate}}</view><text>经验/小时</text></view>
+        </button>
+        <view class="row between training-meta">
+          <text class="secondary grow">{{item.eta ? '到 Lv.' + goalLevel + ' 约 ' + item.eta : item.region}}</text>
+          <button class="text-button guide-button" data-id="{{item.id}}" bindtap="routeToMap" hover-class="pressed">查路线 ›</button>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{recommended.length}}" class="row between training-source">
+      <text class="small grow">榜单更新 {{trainingDate}}{{!profile.exp || profile.exp === '0' ? ' · 从本级 0 经验估算' : ''}}</text>
+      <button class="text-button" bindtap="copyTraining" hover-class="pressed">复制来源</button>
+    </view>
+  </view>
+
+  <view wx:if="{{hasProfile || plan}}">
+    <view class="section-bar"><text class="section-title">下一步</text></view>
+    <view wx:if="{{suggested.length}}" class="list">
+      <button wx:for="{{suggested}}" wx:key="id" class="list-row" data-id="{{item.id}}" bindtap="showSuggestion" hover-class="pressed">
+        <view class="glyph glyph-{{item.icon}}" aria-hidden="true">{{item.icon === 'map' ? '地图' : item.icon === 'quest' ? '任务' : '目标'}}</view>
+        <view class="grow">
+          <view class="list-name">{{item.title}}</view>
+          <view class="secondary">{{item.detail}}</view>
+        </view>
+        <text class="arrow">›</text>
+      </button>
+    </view>
+    <view wx:else class="empty">{{hasProfile ? '当前等级暂无已核对的推荐。可以从资料页加入一个目标。' : '填写角色进度后查看可执行的建议。'}}</view>
+    <view wx:if="{{goalBlock}}" class="source-note block-reason">当前目标 · {{goalBlock}}</view>
+  </view>
+
+  <view wx:if="{{nodes.length}}">
+    <view class="section-bar"><text class="section-title">转职节点</text></view>
+    <view class="panel milestone-list">
+      <view wx:for="{{nodes}}" wx:key="id" class="milestone row">
+        <view class="milestone-mark {{item.done ? 'milestone-done' : ''}}" aria-hidden="true"></view>
+        <view class="grow">{{item.title}} · Lv. {{item.level}}</view>
+        <view class="small">{{item.done ? '已完成' : item.reached ? '等级已达成' : '待升级'}}</view>
+      </view>
+    </view>
+    <button class="text-button" bindtap="copyCareer" hover-class="pressed">复制职业资料链接</button>
+  </view>
+
+  <view>
+    <view class="section-bar"><text class="section-title">我的目标</text></view>
+    <view wx:if="{{!goals.length}}" class="empty">
+      <view>从地图、道具、任务或成就详情加入目标。</view>
+      <button class="text-button" bindtap="showSearch" hover-class="pressed">查找资料 ›</button>
+    </view>
+    <view wx:else class="goals">
+      <button wx:for="{{goals}}" wx:key="key" class="outline goal-tab {{activeGoal === item.key ? 'goal-active' : ''}}" data-key="{{item.key}}" bindtap="selectGoal" hover-class="pressed">
+        <view>{{item.label}}</view><view class="small">{{item.title}}</view>
+      </button>
+    </view>
+    <view wx:if="{{plan}}" class="panel goal-panel">
+      <view class="row between">
+        <view class="list-name grow">{{plan.title}}</view>
+        <text class="pill">{{completed}} / {{rows.length}}</text>
+      </view>
+      <view wx:for="{{rows}}" wx:key="id" class="goal-step">
+        <button class="goal-check {{item.checked ? 'check-on' : ''}}" bindtap="setProgress" data-id="{{item.id}}" disabled="{{item.implied}}" hover-class="pressed" aria-label="{{item.implied ? '前置称号已完成：' : item.checked ? '恢复待办：' : '标记完成：'}}{{item.title}}">{{item.checked ? '✓' : '○'}}</button>
+        <view class="grow">
+          <view class="list-name">{{item.title}}</view>
+          <view wx:if="{{item.note}}" class="secondary">{{item.note}}</view>
+          <view class="row count" wx:if="{{item.count}}">
+            <input type="number" confirm-type="done" aria-label="已探索数量" class="field-control count-input" value="{{item.progress}}" disabled="{{item.implied}}" data-id="{{item.id}}" bindblur="setProgress" />
+            <text class="secondary">/ {{item.count}} 处</text>
+          </view>
+          <button wx:if="{{item.ref}}" class="text-button goal-ref" bindtap="openRecord" data-kind="{{item.ref.kind}}" data-id="{{item.ref.id}}" hover-class="pressed">查看相关资料 ›</button>
+        </view>
+      </view>
+      <button class="text-button remove" bindtap="removeGoal" hover-class="pressed">移除目标</button>
+    </view>
+  </view>
+</view>

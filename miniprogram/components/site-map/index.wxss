@@ -1,0 +1,16 @@
+.map { border: 1px solid #DCE3D3; border-radius: 16rpx; overflow: hidden; }
+.map-head { background: #E8EEDC; display: flex; align-items: center; justify-content: space-between; padding-left: 16rpx; gap: 8rpx; }
+.map-caption, .coordinate { color: #526254; font-size: 24rpx; }
+.zoom { display: flex; }
+.zoom-button { display: flex; width: 48px !important; margin: 0 !important; min-height: 48px; align-items: center; justify-content: center; font-weight: 700; color: #23513D; }
+.zoom-button[disabled] { color: #526254; opacity: .5; }
+.map-viewport { display: block; max-height: 440rpx; background: #E8EEDC; }
+.map-canvas {
+  position: relative;
+  background-color: #E8EEDC;
+  background-image: linear-gradient(90deg, #D1DBC8 1px, transparent 1px), linear-gradient(#D1DBC8 1px, transparent 1px);
+  background-size: 32rpx 32rpx;
+}
+.base-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.marker { position: absolute; width: 32rpx; height: 32rpx; transform: translate(-50%, -50%); border: 3px solid #FFFEF8; background: #893B2F; box-shadow: 0 0 0 2px #893B2F; border-radius: 50%; }
+.coordinate { padding: 8rpx 16rpx; font-variant-numeric: tabular-nums; }

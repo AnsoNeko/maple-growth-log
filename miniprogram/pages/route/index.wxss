@@ -1,0 +1,18 @@
+.route-shell { display: flex; flex-direction: column; gap: var(--lg); }
+.route-form { background: var(--surface); padding: var(--md); }
+.route-controls { display: flex; align-items: center; gap: var(--sm); }
+.route-fields { display: flex; flex-direction: column; }
+.route-field { width: 100% !important; min-height: 54px; margin: 0 !important; text-align: left; padding: 8rpx 0; }
+.route-field + .route-field { border-top: 1px solid var(--line); }
+.route-field .list-name { overflow-wrap: anywhere; }
+.place-thumb { height: 52rpx; width: 64rpx; background: var(--soft); border-radius: var(--xs); padding: 4rpx; flex: none; }
+.route-rail { width: 18rpx; height: 104rpx; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.route-rail::before { content: ""; position: absolute; top: 8rpx; bottom: 8rpx; left: 8rpx; border-left: 1px dashed var(--forest); }
+.route-rail view { width: 16rpx; height: 16rpx; border-radius: 50%; border: 2px solid var(--forest); background: var(--surface); position: relative; }
+.route-rail view + view { border-color: var(--rust); background: var(--gold); }
+.swap { width: 48px !important; flex: none; font-size: 36rpx; padding: 0; }
+.route-mode { display: grid; grid-template-columns: 1fr 1fr; gap: var(--xs); padding-top: var(--sm); margin-top: var(--sm); border-top: 1px solid var(--line); }
+.mode { width: 100% !important; margin: 0 !important; min-height: 44px; border-radius: var(--sm); text-align: center; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.mode.chosen { color: var(--forest); background: var(--soft); font-weight: 700; }
+.route-index { width: 44rpx; height: 44rpx; line-height: 44rpx; border-radius: 50%; text-align: center; color: var(--forest); background: var(--soft); flex: none; font-variant-numeric: tabular-nums; }
+.taxi-step { color: var(--rust); background: var(--gold); }

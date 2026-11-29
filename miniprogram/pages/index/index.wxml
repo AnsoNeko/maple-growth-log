@@ -1,0 +1,46 @@
+<view class="shell atlas-page">
+  <view class="atlas-hero">
+    <view class="hero-heading">
+      <view class="grow"><view class="heading">冒险图鉴</view><view class="secondary">国服怀旧服 · {{bookSize}} 条离线索引</view></view>
+      <view class="hero-sprite"><atlas-image src="{{heroImage}}" label="怪物" /></view>
+    </view>
+    <view class="search-box">
+      <view class="search-icon" aria-hidden="true"></view>
+      <input value="{{query}}" bindinput="onQuery" bindconfirm="submit" confirm-type="search" maxlength="60" placeholder="{{dropMode ? '搜索掉落物品或怪物' : '搜索道具、NPC、地图或 ID'}}" placeholder-class="search-placeholder" aria-label="搜索名称或 ID" />
+      <button wx:if="{{query}}" class="clear" hover-class="pressed" bindtap="clear" aria-label="清空搜索">×</button>
+    </view>
+  </view>
+  <view class="quick-tools">
+    <button class="quick {{dropMode ? 'quick-selected' : ''}}" bindtap="showDrops" hover-class="pressed"><text class="quick-icon drop-icon" aria-hidden="true"></text><text>掉落查询</text></button>
+    <button class="quick" bindtap="showRoute" hover-class="pressed"><text class="quick-icon route-icon" aria-hidden="true"></text><text>地图路线</text></button>
+    <button class="quick" bindtap="showGrowth" hover-class="pressed"><text class="quick-icon grind-icon" aria-hidden="true"></text><text>练级推荐</text></button>
+  </view>
+  <view wx:if="{{!dropMode}}" class="categories" aria-label="资料分类">
+    <button wx:for="{{categories}}" wx:key="id" class="category {{category === item.id ? 'category-on' : ''}}" data-id="{{item.id}}" bindtap="chooseCategory" hover-class="pressed" aria-label="{{item.name}}{{category === item.id ? '，已选' : ''}}">{{item.name}}</button>
+  </view>
+  <view>
+    <view class="section-bar">
+      <text class="section-title">{{dropMode ? '掉落索引' : query ? '搜索结果' : category ? '分类资料' : '常查资料'}}</text>
+      <text class="small" wx:if="{{query || category || dropMode}}">已显示 {{cards.length}} 条</text>
+    </view>
+    <view wx:if="{{cards.length}}" class="list">
+      <button wx:for="{{cards}}" wx:key="key" class="list-row atlas-row" bindtap="openRecord" data-kind="{{item.kind}}" data-id="{{item.id}}" hover-class="pressed">
+        <view class="glyph glyph-{{item.kind}}"><atlas-image src="{{item.displayImage}}" label="{{item.thumbnailFallback}}" /></view>
+        <view class="grow">
+          <view class="list-name">{{item.name}}</view>
+          <view class="secondary">{{item.hint || item.kindLabel}} · #{{item.id}}</view>
+        </view>
+        <text class="arrow" aria-hidden="true">›</text>
+      </button>
+    </view>
+    <view wx:elif="{{!busy}}" class="empty">现有资料里未找到这项内容，试试名称的一部分或 ID。</view>
+    <view wx:if="{{busy}}" class="loading-row" aria-live="polite">正在补充 DVG 在线资料…</view>
+    <button wx:if="{{showLocalMore}}" class="outline load-more" bindtap="moreLocal" hover-class="pressed">更多本机资料</button>
+    <button wx:if="{{more}}" class="text-button load-more" bindtap="seeMore" hover-class="pressed">更多在线资料</button>
+    <view wx:if="{{requestFailed}}" class="row between source-note">
+      <text class="grow">在线资料暂不可用，当前显示本机索引。</text>
+      <button class="text-button" bindtap="retry" hover-class="pressed">重试</button>
+    </view>
+  </view>
+  <view class="source-note">资料与图标来源 · DVG 冒险岛怀旧服小册子</view>
+</view>

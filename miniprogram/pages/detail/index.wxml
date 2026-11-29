@@ -1,0 +1,119 @@
+<view class="shell stack">
+  <block wx:if="{{record}}">
+    <view class="detail-head">
+      <view class="row">
+        <view class="glyph glyph-{{record.kind}}">
+          <image wx:if="{{image}}" src="{{image}}" mode="aspectFit" binderror="noPortrait" aria-label="{{record.name}}" />
+          <text wx:else>{{record.kindLabel}}</text>
+        </view>
+        <view class="grow">
+          <view class="small">{{record.kindLabel}} · ID {{record.id}}</view>
+          <view class="heading">{{record.name}}</view>
+        </view>
+      </view>
+      <view wx:if="{{record.region || record.level || record.minLevel}}" class="secondary detail-hint">
+        {{record.region || (record.minLevel ? '需要 Lv. ' + record.minLevel : 'Lv. ' + record.level)}}{{record.maxLevel ? ' · 等级上限 ' + record.maxLevel : ''}}
+      </view>
+      <view wx:if="{{record.summary}}" class="detail-hint">{{record.summary}}</view>
+      <view wx:if="{{record.availability === 'closed'}}" class="error detail-hint">原站标记为未开放</view>
+      <view wx:elif="{{record.availability === 'unknown'}}" class="secondary detail-hint">游戏内开放状态待确认</view>
+    </view>
+
+    <view wx:if="{{record.kind === 'npc'}}" class="detail-section">
+      <view class="section-title">出现位置</view>
+      <view wx:if="{{places.length}}" class="list">
+        <button wx:for="{{places}}" wx:key="key" class="list-row place-row {{activePlace.key === item.key ? 'place-selected' : ''}}" bindtap="choosePlace" data-index="{{index}}" hover-class="pressed">
+          <view class="grow">
+            <view class="list-name">{{item.name}}</view>
+            <view class="secondary">{{item.region ? item.region + ' · ' : ''}}地图 {{item.id}}</view>
+          </view>
+          <text class="small nowrap-number">{{item.hasCoordinates ? 'X ' + item.x + ' / Y ' + item.y : '未收录坐标'}}</text>
+        </button>
+      </view>
+      <view wx:elif="{{!busy}}" class="empty">暂无已确认的出现地图。</view>
+      <button wx:if="{{placeMore}}" class="outline" data-more="{{true}}" bindtap="loadOnline" loading="{{busy}}" hover-class="pressed">加载更多位置</button>
+      <site-map wx:if="{{viewMap}}" place="{{viewMap}}" markerLabel="{{record.name}}" />
+      <button wx:if="{{activePlace}}" class="outline" data-id="{{activePlace.id}}" data-name="{{activePlace.name}}" bindtap="viewRoute" hover-class="pressed">查看到这里的路线</button>
+      <block wx:if="{{record.clues.length}}">
+        <view class="secondary">任务关联地图线索</view>
+        <button wx:for="{{record.clues}}" wx:key="id" class="outline" data-kind="map" data-id="{{item.id}}" bindtap="openRecord" hover-class="pressed">{{item.name}}</button>
+      </block>
+    </view>
+
+    <view wx:if="{{record.kind === 'map'}}" class="detail-section">
+      <site-map wx:if="{{viewMap.image}}" place="{{viewMap}}" />
+      <button class="primary" data-id="{{record.id}}" data-name="{{record.name}}" bindtap="viewRoute" hover-class="pressed">查看到这里的路线</button>
+    </view>
+
+    <view wx:if="{{conditions.length}}" class="detail-section">
+      <view class="section-title">任务条件与奖励</view>
+      <view class="panel condition-list">
+        <view wx:for="{{conditions}}" wx:for-item="condition" wx:key="id">{{condition.text}}</view>
+      </view>
+      <view wx:if="{{record.availability !== 'closed'}}" class="row wrap">
+        <button class="outline grow" bindtap="toggleTask" hover-class="pressed">{{taskCompleted ? '本机已完成 · 撤销' : '记录任务已完成'}}</button>
+        <button wx:if="{{!taskCompleted}}" class="outline grow" bindtap="toggleStarted" hover-class="pressed">{{taskStarted ? '进行中 · 撤销' : '记录进行中'}}</button>
+      </view>
+    </view>
+
+    <view wx:if="{{offers.length}}" class="detail-section">
+      <view class="section-title">{{record.kind === 'map' ? '加入成长计划' : '可执行路线'}}</view>
+      <view wx:for="{{offers}}" wx:for-item="offer" wx:key="id" class="panel offer">
+        <view class="list-name">{{offer.title}}</view>
+        <view wx:for="{{offer.steps}}" wx:for-item="step" wx:for-index="stepIndex" wx:key="id" class="offer-step">
+          <text class="step-number">{{stepIndex + 1}}</text>
+          <view class="grow">
+            <view>{{step.title}}</view>
+            <view wx:if="{{step.note}}" class="secondary">{{step.note}}</view>
+            <button wx:if="{{step.ref && (step.ref.kind !== record.kind || step.ref.id !== record.id)}}" class="reference" data-kind="{{step.ref.kind}}" data-id="{{step.ref.id}}" bindtap="openRecord" hover-class="pressed">查看相关资料 ›</button>
+          </view>
+        </view>
+        <view class="offer-actions">
+          <button class="primary grow" wx:if="{{!offer.saved}}" data-id="{{offer.id}}" bindtap="saveGoal" hover-class="pressed">加入成长计划</button>
+          <button class="outline grow" wx:else bindtap="openGrowth" hover-class="pressed">已保存 · 查看计划</button>
+          <button wx:if="{{offer.sourceUrl && offer.sourceUrl !== record.source.url}}" class="text-button" data-url="{{offer.sourceUrl}}" bindtap="copySource" hover-class="pressed">复制路线来源</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{drops.length}}" class="detail-section">
+      <view class="section-title">{{record.kind === 'mob' ? '掉落物品' : '掉落怪物与地图'}}</view>
+      <view class="list">
+        <view wx:for="{{drops}}" wx:for-item="drop" wx:key="key" class="drop-group">
+          <button class="list-row" data-kind="{{drop.entry.kind}}" data-id="{{drop.entry.id}}" bindtap="openRecord" hover-class="pressed">
+            <view wx:if="{{drop.image}}" class="glyph glyph-{{drop.entry.kind}} item-thumb"><atlas-image src="{{drop.image}}" /></view>
+            <view class="grow">
+              <view class="list-name">{{drop.entry.name}}</view>
+              <view class="secondary">{{drop.chance || '概率未收录'}}{{drop.quantity ? ' · 数量 ' + drop.quantity : ''}}{{drop.questId ? ' · 任务掉落' : ''}}</view>
+            </view>
+            <text class="arrow">›</text>
+          </button>
+          <view wx:if="{{record.kind !== 'mob' && drop.maps.length}}" class="drop-maps">
+            <button wx:for="{{drop.maps}}" wx:for-item="map" wx:key="id" class="text-button" data-id="{{map.id}}" data-name="{{map.name}}" bindtap="viewRoute" hover-class="pressed">{{map.name}} ›</button>
+          </view>
+        </view>
+      </view>
+      <text wx:if="{{record.dropsPartial}}" class="source-note">当前展示部分掉落记录。</text>
+    </view>
+
+    <view wx:for="{{groups}}" wx:for-item="group" wx:key="title" class="detail-section">
+      <view class="section-title">{{group.title}}</view>
+      <view class="list">
+        <button wx:for="{{group.links}}" wx:for-item="link" wx:key="key" class="list-row" data-kind="{{link.kind}}" data-id="{{link.id}}" bindtap="openRecord" hover-class="pressed">
+          <view wx:if="{{link.image}}" class="glyph glyph-{{link.kind}} item-thumb"><atlas-image src="{{link.image}}" /></view>
+          <view class="grow">{{link.name}}</view><text class="small">{{link.level ? 'Lv. ' + link.level : 'ID ' + link.id}}</text><text class="arrow">›</text>
+        </button>
+      </view>
+    </view>
+    <view class="source-note row between">
+      <text class="grow">DVG 冒险岛怀旧服小册子{{date ? ' · ' + date : ''}}</text>
+      <button class="text-button" bindtap="copySource" hover-class="pressed">复制来源</button>
+    </view>
+  </block>
+  <view wx:if="{{busy}}" class="empty" aria-live="polite">正在读取 DVG 资料…</view>
+  <view wx:if="{{!record && !busy}}" class="empty">这条资料暂未收录到本机。</view>
+  <view wx:if="{{failed}}" class="row between source-note">
+    <text class="grow">DVG 详情暂时无法访问。</text>
+    <button class="text-button" bindtap="loadOnline" hover-class="pressed">重试</button>
+  </view>
+</view>

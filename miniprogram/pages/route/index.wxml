@@ -1,0 +1,49 @@
+<view class="shell route-shell">
+  <view class="route-form panel">
+    <view class="route-controls">
+      <view class="route-rail" aria-hidden="true"><view></view><view></view></view>
+      <view class="route-fields grow">
+        <button class="route-field" data-field="start" bindtap="pickMap" hover-class="pressed">
+          <view class="row">
+            <view class="grow"><view class="small">起点</view><view class="list-name">{{start ? start.name : '选择出发地图'}}</view></view>
+            <view wx:if="{{start.image}}" class="place-thumb"><atlas-image src="{{start.image}}" label="图" /></view>
+          </view>
+        </button>
+        <button class="route-field" data-field="destination" bindtap="pickMap" hover-class="pressed">
+          <view class="row">
+            <view class="grow"><view class="small">目的地</view><view class="list-name">{{destination ? destination.name : '选择目的地图'}}</view></view>
+            <view wx:if="{{destination.image}}" class="place-thumb"><atlas-image src="{{destination.image}}" label="图" /></view>
+          </view>
+        </button>
+      </view>
+      <button class="swap outline" bindtap="flip" disabled="{{!start || !destination}}" hover-class="pressed" aria-label="交换起点和目的地">⇅</button>
+    </view>
+    <view class="route-mode">
+      <button class="mode {{taxi ? 'chosen' : ''}}" data-mode="taxi" bindtap="chooseMode" hover-class="pressed">含出租车</button>
+      <button class="mode {{!taxi ? 'chosen' : ''}}" data-mode="walk" bindtap="chooseMode" hover-class="pressed">仅步行</button>
+    </view>
+  </view>
+  <view wx:if="{{route.steps.length}}" class="route-result">
+    <view class="section-bar">
+      <text class="section-title">{{route.steps.length === 1 ? '已在目的地' : '地图路线'}}</text>
+      <text wx:if="{{route.steps.length > 1}}" class="pill">{{route.steps.length - 1}} 段{{route.taxiUsed ? ' · 含出租车' : ''}}</text>
+    </view>
+    <view class="list">
+      <button wx:for="{{route.steps}}" wx:key="key" class="list-row route-step" data-kind="map" data-id="{{item.id}}" bindtap="openRecord" hover-class="pressed">
+        <text class="route-index {{item.paid ? 'taxi-step' : ''}}">{{index + 1}}</text>
+        <view class="grow">
+          <view class="list-name">{{item.name}}</view>
+          <view wx:if="{{item.portal}}" class="secondary">{{item.transit}} · {{item.portal}}{{item.coords ? ' · ' + item.coords : ''}}</view>
+          <view wx:elif="{{index === route.steps.length - 1}}" class="secondary">到达目的地</view>
+        </view>
+        <text class="arrow">›</text>
+      </button>
+    </view>
+  </view>
+  <view wx:if="{{busy}}" class="source-note" aria-live="polite">正在向 DVG 查询路线…</view>
+  <view wx:elif="{{start && destination && !route}}" class="empty">
+    {{taxi ? '目前没有这两张地图之间的已知路线。' : '未找到步行路线，可试试含出租车。'}}
+    <view wx:if="{{failed}}" class="small">DVG 在线路线暂时不可用，已检查本机路线。</view>
+  </view>
+  <button wx:if="{{route || (start && destination)}}" class="text-button" bindtap="copySource" hover-class="pressed">复制原站路线工具链接</button>
+</view>

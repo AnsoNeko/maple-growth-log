@@ -1,0 +1,39 @@
+.growth-head { display: flex; flex-direction: column; gap: var(--sm); padding: var(--md); background: var(--blue-wash); border: 1px solid var(--line); border-radius: var(--rounded-lg); }
+.profile-head { align-items: center; }
+.profile-role, .experience-label { margin-top: var(--xs); color: var(--muted); font-size: 25rpx; }
+.role-figure { height: 92rpx; width: 76rpx; flex: none; padding: 4rpx; border-radius: var(--sm); background: var(--surface); border: 1px solid var(--line); }
+.experience { border-top: 1px solid var(--line); padding-top: var(--sm); display: flex; justify-content: space-between; align-items: baseline; gap: var(--sm); }
+.experience-number { color: var(--forest-dark); font-size: 37rpx; line-height: 1.2; font-weight: 740; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.experience-number text { font-size: 23rpx; font-weight: 600; }
+.profile-button { width: auto !important; margin: 0 !important; min-height: 46px; padding: 0 var(--sm); border-radius: var(--sm); background: var(--forest); color: var(--surface); display: flex; align-items: center; flex: none; font-weight: 650; }
+.editor-advanced { align-self: flex-start; }
+.advanced-settings { border-top: 1px solid var(--line); padding-top: var(--sm); }
+.training-list { display: flex; flex-direction: column; gap: var(--xs); }
+.training-card { padding: var(--sm) var(--md) 0; }
+.training-info { width: 100% !important; margin: 0 !important; min-height: 54px; display: flex; align-items: center; text-align: left; gap: var(--sm); }
+.training-thumb { background: var(--soft); border-radius: var(--sm); width: 72rpx; height: 64rpx; padding: 4rpx; flex: none; }
+.training-info .small { margin-top: 3rpx; font-size: 22rpx; }
+.rate { flex: none; text-align: right; color: var(--forest); font-variant-numeric: tabular-nums; font-weight: 740; font-size: 35rpx; line-height: 1.08; }
+.rate text { color: var(--muted); font-size: 21rpx; font-weight: 400; }
+.training-meta { border-top: 1px solid var(--line); margin-top: var(--xs); }
+.training-meta .secondary { font-size: 24rpx; }
+.guide-button { min-height: 44px; flex: none; }
+.training-source { gap: var(--xs); }
+.editor, .goal-panel, .milestone-list { display: flex; flex-direction: column; gap: var(--sm); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sm); }
+.block-reason, .goal-panel { margin-top: var(--sm); }
+.milestone { min-height: 48px; }
+.milestone + .milestone { border-top: 1px solid var(--line); }
+.milestone-mark { width: 20rpx; height: 20rpx; border: 2px solid var(--forest); border-radius: 50%; }
+.milestone-done { background: var(--forest); }
+.goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--xs); }
+.goal-tab { width: 100% !important; flex-direction: column; align-items: flex-start; text-align: left; overflow-wrap: anywhere; }
+.goal-active { background: var(--soft); border-color: var(--forest); }
+.goal-step { display: flex; gap: var(--xs); align-items: flex-start; border-top: 1px solid var(--line); padding-top: var(--sm); }
+.goal-step .list-name { padding-top: var(--xs); }
+.goal-check { width: 48px !important; height: 48px; flex: none; text-align: center; font-size: 36rpx; color: var(--forest); border: 1px solid var(--line); border-radius: var(--sm); }
+.check-on { background: var(--soft); }
+.goal-ref { display: inline-flex; padding-left: 0; font-size: 25rpx; min-height: 44px; }
+.count { margin-top: var(--sm); }
+.count-input { width: 120rpx; }
+.remove { color: var(--error); align-self: flex-start; }

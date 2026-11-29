@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/growth/index",
+    "pages/detail/index",
+    "pages/route/index",
+    "pages/map-picker/index"
+  ],
+  "window": {
+    "backgroundColor": "#F1F5F8",
+    "navigationBarBackgroundColor": "#F1F5F8",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "枫岛成长簿"
+  },
+  "tabBar": {
+    "color": "#506377",
+    "selectedColor": "#205485",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "资料查询", "iconPath": "images/atlas-tab.png", "selectedIconPath": "images/atlas-tab-active.png" },
+      { "pagePath": "pages/growth/index", "text": "成长规划", "iconPath": "images/trail-tab.png", "selectedIconPath": "images/trail-tab-active.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

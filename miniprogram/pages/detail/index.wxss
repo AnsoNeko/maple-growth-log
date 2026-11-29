@@ -1,0 +1,16 @@
+.detail-head, .detail-section { display: flex; flex-direction: column; gap: var(--sm); }
+.detail-head { background: var(--blue-wash); border: 1px solid var(--line); border-radius: var(--rounded-lg); padding: var(--md); }
+.detail-head .glyph { background: var(--surface); }
+.detail-head .heading { overflow-wrap: anywhere; }
+.detail-hint { overflow-wrap: anywhere; }
+.place-selected { background: var(--soft); }
+.place-row .small { text-align: right; flex: 0 0 auto; }
+.condition-list, .offer { display: flex; flex-direction: column; gap: var(--sm); }
+.offer-step { display: flex; gap: var(--sm); padding: var(--sm) 0 0; border-top: 1px solid var(--line); }
+.step-number { background: var(--soft); color: var(--forest); border-radius: 50%; width: 40rpx; height: 40rpx; line-height: 40rpx; text-align: center; flex: none; font-variant-numeric: tabular-nums; }
+.reference { min-height: 44px; padding: var(--xs) 0; display: flex; align-items: center; color: var(--forest); font-size: 25rpx; font-weight: 650; }
+.offer-actions, .drop-maps { display: flex; flex-wrap: wrap; gap: var(--xs); }
+.wrap { flex-wrap: wrap; }
+.drop-maps { padding: 0 var(--md) var(--sm); }
+.drop-group + .drop-group { border-top: 1px solid var(--line); }
+.item-thumb { width: 58rpx; height: 58rpx; padding: 6rpx; }
